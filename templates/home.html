@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col items-center mb-14">
+    <h2 class="text-4xl font-extrabold text-[#233876] mb-4 tracking-tight">Эстетика мебели</h2>
+    <p class="text-lg text-[#6b7280] mb-8 max-w-xl text-center">
+        Откройте для себя стильные и современные решения для вашего дома. Лучшие материалы, уникальный дизайн, забота о вашем комфорте.
+    </p>
+    <button onclick="document.getElementById('modal').classList.remove('hidden')" class="bg-gradient-to-r from-[#233876] to-[#ffd700] text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:from-[#2d437e] hover:to-[#ffe066] transition text-lg">
+        Оставить заявку
+    </button>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+    {% for item in furniture_list %}
+    <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col border border-[#f3e9c8] hover:scale-[1.03] transition-transform duration-200">
+        {% if item.image %}
+        <img src="{{ item.image.url }}" alt="{{ item.name }}" class="w-full h-56 object-cover rounded-t-2xl">
+        {% else %}
+        <div class="w-full h-56 flex items-center justify-center bg-[#f3e9c8] text-[#233876] text-6xl rounded-t-2xl">
+            🛋️
+        </div>
+        {% endif %}
+        <div class="p-6 flex flex-col flex-1">
+            <h3 class="text-xl font-bold mb-2 text-[#233876]">{{ item.name }}</h3>
+            <p class="text-[#6b7280] mb-4 flex-1">{{ item.description|default:"Описание отсутствует." }}</p>
+            <div class="flex items-center justify-between mt-2">
+                <span class="text-2xl font-bold text-[#ffd700]">{{ item.price }} сом</span>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="col-span-3 text-center text-gray-400 text-lg py-12">Товаров пока нет. Добавьте через админку!</p>
+    {% endfor %}
+</div>
+
+<!-- Модальное окно -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center z-50 {% if not success and not form.errors %}hidden{% endif %}">
+    <div class="bg-white rounded-2xl shadow-2xl p-10 w-full max-w-md relative border border-[#f3e9c8]">
+        <button onclick="document.getElementById('modal').classList.add('hidden')" class="absolute top-4 right-4 text-[#6b7280] hover:text-[#233876] text-2xl">&times;</button>
+        {% if success %}
+            <div class="text-center py-8">
+                <h3 class="text-2xl font-bold text-[#233876] mb-4">Спасибо за заявку!</h3>
+                <p class="text-[#6b7280]">Мы свяжемся с вами в ближайшее время.</p>
+            </div>
+        {% else %}
+            <h3 class="text-xl font-bold mb-6 text-[#233876] text-center">Оставьте заявку</h3>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="mb-6">
+                    {{ form.name.label_tag }}
+                    {{ form.name }}
+                    {% if form.name.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.name.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <div class="mb-6">
+                    {{ form.phone.label_tag }}
+                    {{ form.phone }}
+                    {% if form.phone.errors %}
+                        <p class="text-red-500 text-sm mt-1">{{ form.phone.errors.0 }}</p>
+                    {% endif %}
+                </div>
+                <button type="submit" class="bg-gradient-to-r from-[#233876] to-[#ffd700] text-white px-8 py-3 rounded-full font-semibold shadow-lg hover:from-[#2d437e] hover:to-[#ffe066] transition w-full text-lg">
+                    Отправить заявку
+                </button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

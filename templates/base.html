@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мебельный магазин</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; }
+    </style>
+</head>
+<body class="bg-[#f8f7f4] min-h-screen flex flex-col">
+    <nav class="bg-[#233876] shadow-lg">
+        <div class="max-w-5xl mx-auto px-4 py-5 flex items-center justify-between">
+            <h1 class="text-3xl font-bold text-[#ffd700] flex items-center gap-2">🛋️ Мебельный Магазин</h1>
+            <span class="hidden md:inline-block bg-[#ffd700] text-[#233876] text-sm px-4 py-2 rounded-full font-semibold shadow">
+                Каталог мебели
+            </span>
+        </div>
+    </nav>
+    <main class="flex-1 max-w-5xl mx-auto px-4 py-12 w-full">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="bg-[#233876] py-6 mt-16 text-center text-[#ffd700] text-sm shadow-inner rounded-t-xl">
+        &copy; {{ now|default:2025 }} Мебельный магазин. Все права защищены.
+    </footer>
+</body>
+</html>
